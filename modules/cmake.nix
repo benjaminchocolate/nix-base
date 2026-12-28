@@ -1,4 +1,3 @@
-# Here mostly as the other side of the vs assertion. Turn it on for a CMake repo.
 {
   lib,
   flake-parts-lib,

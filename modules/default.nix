@@ -16,7 +16,6 @@
     ./languages/python.nix
     ./languages/java.nix
     ./cmake.nix
-    ./vs.nix
   ];
 
   # A repo that needs another system sets `systems` itself, which replaces this.

@@ -26,7 +26,6 @@
           languages.c.enable = false;
           languages.python.enable = false;
           languages.java.enable = false;
-          vs.enable = false;
           # shell.packages = [pkgs.hello];
         };
       };

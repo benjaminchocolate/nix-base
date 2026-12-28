@@ -1,5 +1,5 @@
 # Evaluates a project flake per combination of switches and makes sure its dev
-# shell evaluates, or fails with the expected assertion. Nothing is built.
+# shell evaluates. Nothing is built.
 {
   pkgs,
   nixpkgs,
@@ -45,15 +45,6 @@
       };
     python = evaluates {languages.python.enable = true;};
     java = evaluates {languages.java.enable = true;};
-    vs = evaluates {
-      vs = {
-        enable = true;
-        vendor.raylib = {
-          src = "${pkgs.raylib.src}";
-          paths = ["src" "LICENSE"];
-        };
-      };
-    };
     cmake = evaluates {cmake.enable = true;};
     all = evaluates {
       languages = {
@@ -61,13 +52,7 @@
         python.enable = true;
         java.enable = true;
       };
-      vs.enable = true;
     };
-    vs-and-cmake-fails =
-      !evaluates {
-        vs.enable = true;
-        cmake.enable = true;
-      };
   };
 
   failed = lib.attrNames (lib.filterAttrs (_: ok: !ok) cases);
