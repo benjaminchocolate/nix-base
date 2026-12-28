@@ -30,7 +30,9 @@
   in
     lib.mkIf cfg.enable {
       nix-base.shell = {
-        packages = [pkgs.clang-tools] ++ lib.optional cfg.debugger.enable pkgs.lldb; # lldb provides lldb-dap
+        # TEMP: lldb 23 doesn't build on macOS ("tool 'codesign' not found"). Go back to plain
+        # pkgs.lldb once nixpkgs-unstable has https://github.com/NixOS/nixpkgs/pull/567008
+        packages = [pkgs.clang-tools] ++ lib.optional cfg.debugger.enable pkgs.llvmPackages_22.lldb; # lldb provides lldb-dap
         # Linux has no compiler outside Nix. On macOS Apple clang is used unless a repo turns this on.
         nixCompiler = lib.mkDefault (!pkgs.stdenv.hostPlatform.isDarwin);
         # Only Apple's signed debugserver may attach to processes, and Nix's lldb
