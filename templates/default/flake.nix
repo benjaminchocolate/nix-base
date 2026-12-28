@@ -8,8 +8,8 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     nix-base = {
-      # Local until nix-base is pushed; then use github:benjaminchocolate/nix-base
-      url = "git+file:///Users/ben/Developer/nix-base";
+      # Over SSH because the repo is private; if it goes public, use github:benjaminchocolate/nix-base
+      url = "git+ssh://git@github.com/benjaminchocolate/nix-base";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
